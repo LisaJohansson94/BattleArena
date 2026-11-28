@@ -56,6 +56,8 @@ public class Battle {
             while (!pendingActions.isEmpty()) {
                 var action = pendingActions.poll();
                 performAction(action.attacker(), action.defender(), action.action());
+                if (!player.isAlive()){break;}
+                if (!computer.isAlive()){break;}
             }
 
             if (player.isAlive() && computer.isAlive()) {
