@@ -25,7 +25,7 @@ public class MatchHistory {
         }
     }
 
-    public void saveMatch(String matchResults) throws IOException {
+    public synchronized void saveMatch(String matchResults) throws IOException {
         Files.writeString(historyFile, matchResults + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }
 
