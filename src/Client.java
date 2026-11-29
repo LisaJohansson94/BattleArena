@@ -5,7 +5,7 @@ import java.net.UnknownHostException;
 
 public class Client {
     private static final String host = "localhost";
-    
+
     public void SendResult(String result) {
         try (Socket socket = new Socket(host, Server.PORT);
              PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) {
@@ -15,7 +15,8 @@ public class Client {
         } catch (UnknownHostException e) {
             System.err.println("Unknown host: " + host);
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Kunde inte skicka matchen till servern: " + e.getMessage());
+            System.out.println("Är servern igång på port " + Server.PORT + "?");
         }
     }
 }

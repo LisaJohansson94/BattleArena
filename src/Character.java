@@ -38,6 +38,9 @@ public abstract class Character implements SpecialAbility {
     }
 
     public void heal() {
+        if (!isAlive()) {
+            return;
+        }
         hp = hp + healAmount;
         if (hp > maxHp) {
             hp = maxHp;

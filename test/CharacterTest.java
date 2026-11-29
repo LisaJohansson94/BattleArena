@@ -48,4 +48,29 @@ class CharacterTest {
         archer.takeDamage(999);
         assertFalse(archer.isAlive());
     }
+
+    @Test
+    void takeDamageReducesHp() {
+        archer.takeDamage(30);
+        assertEquals(70, archer.getHp());
+    }
+
+    @Test
+    void healRestoresHp() {
+        archer.takeDamage(50);
+        archer.heal();
+        assertEquals(65, archer.getHp());
+    }
+
+    @Test
+    void negativeDamageThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> archer.takeDamage(-5));
+    }
+
+    @Test
+    void warriorSpecialDoes25Damage() {
+        target.useSpecial(archer);
+        assertEquals(75, archer.getHp());
+    }
+
 }

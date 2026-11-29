@@ -18,9 +18,14 @@ public class MatchHistory {
     }
 
     public static List<String> getHistory() {
+        if (!Files.exists(historyFile)) {
+            return List.of();
+        }
+
         try {
             return Files.readAllLines(historyFile);
         } catch (IOException e) {
+            System.out.println("Kunde inte läsa matchhistoriken: " + e.getMessage());
             return List.of();
         }
     }

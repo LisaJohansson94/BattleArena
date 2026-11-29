@@ -19,7 +19,8 @@ public class Server {
                 Thread.startVirtualThread(() -> handleClient(clientSocket, matchHistory));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Kunde inte starta servern på port " + PORT + ": " + e.getMessage());
+            System.out.println("Kör servern redan i ett annat fönster?");
         }
     }
 
@@ -31,8 +32,14 @@ public class Server {
             String clientMessage;
 
             while ((clientMessage = in.readLine()) != null) {
-                matchHistory.saveMatch(clientMessage);
-                System.out.printf("Received from client: %s%n", clientMessage);
+
+                try {
+                    matchHistory.saveMatch(clientMessage);
+                    System.out.printf("Received from client: %s%n", clientMessage);
+                } catch (IOException e){
+                    System.out.println("Kunde inte spara matchen: " + e.getMessage());
+                }
+
             }
             System.out.println("Client Disconnected: " + clientSocket.getInetAddress());
         } catch (IOException e) {

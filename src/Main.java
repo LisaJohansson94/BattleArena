@@ -16,7 +16,7 @@ public class Main {
 
             if (choice.equals("1")) {
                 System.out.println("\nAnge ditt namn: ");
-                String playerName = scanner.nextLine();
+                String playerName = scanner.nextLine().trim();
                 if (playerName.isEmpty()) {
                     playerName = "Spelare 1";
                 }
@@ -53,7 +53,7 @@ public class Main {
                 System.out.println("Avslutar programmet");
                 running = false;
             } else {
-                System.out.println("Ogiltigt val. Välj 1-2: ");
+                System.out.println("Ogiltigt val. Välj 1-3: ");
             }
         }
         scanner.close();
