@@ -73,4 +73,11 @@ class CharacterTest {
         assertEquals(75, archer.getHp());
     }
 
+    @Test
+    void deadCharacterCannotHeal() {
+        archer.takeDamage(999);
+        archer.heal();
+        assertEquals(0, archer.getHp());
+    }
+
 }
