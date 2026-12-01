@@ -34,7 +34,7 @@ public class Battle {
         System.out.println(playerName + " (" + player.getName() + ") mot Datorn (" + computer.getName() + ")");
 
         int round = 1;
-        Queue<PendingAction> pendingActions = new ArrayDeque<>();
+        Queue<PendingAction> pendingActions = new ArrayDeque<>(); // FIFO
 
         while (player.isAlive() && computer.isAlive()) {
             System.out.println("\n--- Runda " + round + " ---");
