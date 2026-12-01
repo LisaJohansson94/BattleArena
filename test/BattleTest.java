@@ -21,13 +21,15 @@ class BattleTest {
 
 
     @Test
-    void CorrectWinnerWhenTargetDies() {
-        var archer = new Archer();
-        var target = new Warrior();
+    void ResolvesWinnerForPlayerAndComputer() {
+        var player = new Archer();
+        var battle = new Battle(player, player.getName(), null);
 
-        target.takeDamage(999);
+        assertEquals(player.getName(), battle.resolveWinner());
 
-        assertEquals(0, target.getHp());
+        player.takeDamage(999);
+
+        assertEquals("Datorn", battle.resolveWinner());
 
     }
 

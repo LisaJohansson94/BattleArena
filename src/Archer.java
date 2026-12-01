@@ -12,7 +12,7 @@ public class Archer extends Character {
 
     @Override
     public String getSpecialDescription() {
-        return String.format("Uses Sniper Shot, hitting the enemy for %d damage. ", SPECIAL_DAMAGE);
+        return String.format("Använder Sniper Shot, träffar motståndaren för %d skada. ", SPECIAL_DAMAGE);
     }
 
     @Override

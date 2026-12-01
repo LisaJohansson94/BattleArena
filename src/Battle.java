@@ -69,9 +69,14 @@ public class Battle {
 
         System.out.println("\n=== STRIDEN ÄR SLUT ===");
 
-        var result = String.format("%s vinner!", player.isAlive() ? playerName : "Datorn");
+        var result = String.format("%s vinner!", resolveWinner());
         new Client().SendResult(result);
         System.out.println(result);
+    }
+
+    public String resolveWinner() {
+        return player.isAlive() ? playerName : "Datorn";
+
     }
 
     public void performAction(Character attacker, Character defender, ActionType action) {

@@ -12,7 +12,7 @@ public class Warrior extends Character {
 
     @Override
     public String getSpecialDescription() {
-        return String.format("Perform a heavy strike, hitting the enemy for %d damage.", SPECIAL_DAMAGE);
+        return String.format("Utför ett tungt slag och träffar motståndaren för %d skada", SPECIAL_DAMAGE);
     }
 
     @Override
